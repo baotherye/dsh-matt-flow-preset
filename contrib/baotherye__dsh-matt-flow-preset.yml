@@ -2,5 +2,5 @@ url: https://github.com/baotherye/dsh-matt-flow-preset
 name: baotherye/dsh-matt-flow-preset
 category: workflow
 description:
-  en: A six-stage Matt Pocock engineering workflow preset; the skill suite is private to this preset.
-  zh: 六阶段 Matt Pocock 工程流预设，技能套件仅对本预设可见。
+  en: A five-stage Matt Pocock engineering workflow preset; the skill suite is private to this preset.
+  zh: 五阶段 Matt Pocock 工程流预设，技能套件仅对本预设可见。

@@ -18,7 +18,7 @@
       config:
         id: matt-flow
         name: Matt 工程流
-        description: Matt Pocock 工程流：拷问 → 规范 → 任务 → 实现 → 评审，带前置条件
+        description: Matt Pocock 工程流：拷问 → 规范 → 任务 → 实现 → 收尾（评审在实现内完成），带前置条件
         order: 5
         plugins:
           - id: persona
@@ -111,12 +111,15 @@
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
               - id: tool-subagent
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
                   provider: spawn
                   toolName: subagent
-                  modelSelectionSettings: true
+                  modelSelection: true
+                  modelDiscovery: true
               - id: tool-subagent-fork
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
@@ -139,11 +142,23 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
+          # tool-document is the current name (0.2.3-alpha.3+); tool-office is
+          # the older package it was renamed from. Keep whichever this DSH
+          # installation actually ships and disable the other, so the preset
+          # mounts on every version its engines.dsh range accepts.
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+            disabled: !!js "!ctx.get('pluginPackages')?.packageOf('@deepseek-ai/dsh-tool-document', baseUrl)"
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'
+            disabled: !!js "!ctx.get('pluginPackages')?.packageOf('@deepseek-ai/dsh-tool-office', baseUrl)"
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
-            disabled: true
+            disabled: !!js "!ctx.get('profileContext')"
           - id: tool-plugin-market
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true

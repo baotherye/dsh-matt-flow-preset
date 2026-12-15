@@ -25,7 +25,7 @@ import { join } from 'node:path'
 export const name = 'matt-flow'
 
 /** Bumped with package.json; the startup breadcrumbs carry it so a stale module is visible. */
-const PLUGIN_VERSION = '0.12.0'
+const PLUGIN_VERSION = '0.12.1'
 
 /** Startup breadcrumbs, so a "never started" report can be told apart from a silent no-op. */
 const LOG_DIR = tmpdir()
@@ -141,7 +141,7 @@ This deployment carries the user's engineering skills bundled with the plugin, w
 
 A repository often already documents its own process: a change directory, a plan template, an issue sequence, a homegrown checklist. Those are **inputs and output formats**, not a replacement for this flow. Unless the user says otherwise:
 
-- The six stages and their preconditions still govern. \`flow_stage\` remains the phase owner; do not switch to another tool's phase model just because the repo mentions one.
+- The five stages and their preconditions still govern. \`flow_stage\` remains the phase owner; do not switch to another tool's phase model just because the repo mentions one.
 - When the repo's tooling expects artifacts, write them **inside the stage that produces that content** — a change directory or proposal document belongs to the spec stage, a task list belongs to the tickets stage. Adapt the shape; keep the order.
 - If the repo's documented process genuinely conflicts — a mandatory sequence, a required approval gate, a different definition of "done" — stop and ask the user which one governs. Do not silently follow the repo's process instead, and do not silently ignore it either.
 

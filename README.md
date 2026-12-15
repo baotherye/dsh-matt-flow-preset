@@ -31,7 +31,7 @@
 浏览器侧代码只能从**顶层** Loader 条目聚合，而宿主行为必须留在**预设子树**里（否则会污染所有会话）。同一个包因此挂两次：
 
 - 顶层 `matt-flow-ui` 行：只为让浏览器扫描到 `dsh.client`，它的 config 是 `uiOnly: true`，`apply()` 立刻返回，不注册任何东西
-- 预设里 `matt-flow` 行：真正的工作（提示词、三个工具、投影）
+- 预设里 `matt-flow` 行：真正的工作（提示词、两个工具 `flow_stage` / `flow_skills`、投影）
 
 这就是插件页只显示一个条目的原因。
 
@@ -135,6 +135,8 @@ Matt 的套件有一条前置：`/setup-matt-pocock-skills`，用来定下 issue
 dsh plugin add @baotherye/dsh-matt-flow-preset
 ```
 
+包清单用 `engines.dsh` 声明最低 DSH 版本为 `0.2.2-0`（含 0.2.2 的预发布版）；低于该版本的 DSH 会在安装或启用时按不兼容拒绝，而不是加载到一半才失败。
+
 从 GitHub 装（拿到的是仓库最新代码，但需要本地构建）：
 
 ```bash
@@ -225,6 +227,8 @@ npm test                           # 会拦住残留的 .upstream-new
 
 **没有任何 npm 依赖。** 插件只使用 Node 内置模块（`fs`、`path`、`os`），浏览器侧只用宿主提供的 React。
 
+唯一的外部要求是 DSH 本身：`engines.dsh` 为 `>=0.2.2-0`。预设里 `tool-cordis`、`tool-document`、`tool-office` 等行随 DSH 版本变化，缺失的包会由条件表达式自动禁用，因此同一个包可以在 0.2.2 到当前 0.3.x 上加载。
+
 ### 它不启动任何子进程
 
 0.9.0 起，插件不再调用 `npx`、不再下载技能、也不发起任何网络请求。技能就在包里，`skill-filesystem` 直接读目录。
@@ -268,7 +272,7 @@ npx -y skills@latest add mattpocock/skills ...
 ## 已知边界
 
 - **不接管模型行为**：提示词是强约束、不是硬约束。真正的强制只有 `flow_stage` 的前置条件——模型完全可以绕过它直接改代码。要更强的约束，得再加 `ctx.tools.guard()`。
-- **预设即快照**：插件集复制自官方 `standard` 预设。DSH 升级后 `standard` 若增删插件，这个预设不会自动跟随；升级后建议对照 `@deepseek-ai/dsh-web-app/presets/standard.patch.yml` 同步一次。
+- **预设即快照**：插件集复制自官方 `standard` 预设。DSH 升级后 `standard` 若增删插件，这个预设不会自动跟随；升级后建议对照 `@deepseek-ai/dsh-web-app/presets/standard.patch.yml` 同步一次。0.12.1 已对齐 0.3.0-rc.2 的 `standard`：`modelSelection` + `modelDiscovery`、`interrupt: false`、`tool-cordis`、`tool-document`（旧版本回退到 `tool-office`）与 `tool-plugin-manager` 的条件禁用。
 - **UI 有限**：只有一个状态胶囊（输入框工具行）；问答用 DSH 内置卡片，没有任务看板。
 - **resume 只认本地文件**：它按 `.scratch/<feature>/` 里的 `decisions.md`、`spec.md`、`issues/*.md` 推断阶段。任务单若在 GitHub Issues 或 Linear 上，读不到，只能停在 `spec`。
 - **工具定义用普通 JSON Schema**：没有用 `defineTool()`，因为插件从工作区链接安装时解析不到 `@deepseek-ai/*`。发布为 npm 包后可以改回。

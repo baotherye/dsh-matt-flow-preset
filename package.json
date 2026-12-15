@@ -1,7 +1,7 @@
 {
   "name": "@baotherye/dsh-matt-flow-preset",
-  "version": "0.12.0",
-  "description": "把 Matt Pocock 技能套件打包进插件并编成六阶段带前置条件的开发工作流预设：拷问、规范、任务、实现、评审、收尾。技能随插件一起分发，仅对 Matt 预设可见。",
+  "version": "0.12.1",
+  "description": "把 Matt Pocock 技能套件打包进插件并编成五阶段带前置条件的开发工作流预设：拷问、规范、任务、实现、收尾（评审在实现内完成）。技能随插件一起分发，仅对 Matt 预设可见。",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -23,7 +23,8 @@
     "screenshots.json"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.2.2-0"
   },
   "dsh": {
     "bundle": {
